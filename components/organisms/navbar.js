@@ -286,7 +286,7 @@ export default function Navbar() {
                         width={150}
                         height={100}
                         alt="logo"
-                        className="h-[0.32rem] ml-[0.3rem] md:block hidden"
+                        className="w-[1.3rem] ml-[0.3rem] md:block hidden"
                     />
                     {/* menu right */}
                     <div className="hidden md:flex flex-col ml-auto">
