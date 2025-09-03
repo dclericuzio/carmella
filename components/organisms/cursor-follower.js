@@ -35,7 +35,7 @@ export default function CursorFollower() {
         };
         window.addEventListener("mousemove", handleMove, { passive: true });
 
-        const ease = 0.12;
+        const ease = 0.2;
         const animate = () => {
             const dx = target.current.x - current.current.x;
             const dy = target.current.y - current.current.y;
