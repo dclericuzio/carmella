@@ -135,6 +135,9 @@ export default function Footer() {
                     </div>
                 </div>
             </div>
+            <div className="flex justify-center items-center pb-[1rem] md:pb-[0.35rem]">
+                <span className="text-[0.5rem] md:text-[0.12rem]">&copy; 2025 <span className="font-bold">Ahlikode</span> All rights reserved</span>
+            </div>
         </div>
     );
 }
