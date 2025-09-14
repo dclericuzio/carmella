@@ -136,7 +136,7 @@ export default function Navbar() {
                     className="w-[1.3rem] h-[0.8rem] md:w-[0.15rem] md:h-[0.1rem] shadow-xs shadow-gray-500"
                     />
                     <span className="text-[0.9rem] md:text-[0.12rem] text-[#646464] group-hover:text-[#000000] animation-effect">
-                    {label}
+                    {label}aa
                     </span>
                 </div>
                 <div
