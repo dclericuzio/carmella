@@ -1,23 +1,57 @@
 @import "tailwindcss";
 
+/* Make border-box cascade properly */
+html {
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html, body, * { cursor: none !important; }
+
 html,
 body {
-    box-sizing: border-box;
-    font-family: var(--font-poppins), system-ui, sans-serif;
-    scroll-behavior: smooth !important;
-    font-size: clamp(12px, 6.94vw, 100px);
-    background: #FFF;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  scroll-behavior: smooth !important;
+  font-size: clamp(12px, 6.94vw, 100px);
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body {
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer components {
-    .animation-effect {
-        transition: all 0.3s ease;
-    }
+  .animate-pop-fade {
+    animation: pop-fade 1.5s ease infinite;
+  }
+  .animation-effect {
+    transition: all 0.3s ease;
+  }
 
-    .dante-container {
-        max-width: 1550px;
-        width: 100%;
-        margin: 0 auto;
-        transition: padding 0.3s ease;
-    }
+  .caca-container {
+    max-width: 1550px;
+    width: 100%;
+    margin: 0 auto;
+    transition: padding 0.3s ease;
+  }
+
+  .caca-content-container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    transition: padding 0.3s ease;
+  }
+}
+
+@keyframes pop-fade {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { transform: scale(1.5); opacity: 0.25; }
+  100% { transform: scale(1.5); opacity: 0; }
 }

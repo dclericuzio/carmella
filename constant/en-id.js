@@ -1,95 +1,98 @@
 export const NavbarData = {
     id: {
         links: [
-            { label: 'Beranda', href: '/' },
-            { label: 'Tentang Kami', href: '/' },
-            { label: 'Portofolio', href: '/' },
+            { label: 'Portofolio', href: '/' }, 
+            { label: 'Tentang', href: '/' }, 
+            { label: 'Kontak', href: '/' },
         ],
         services: [
-            "Pengembangan Web", 
-            "Pengembangan Aplikasi",
-            "Pemasaran Digital"
+            "Desain UI/UX",
+            "Prototipe",
+            "Riset Pengguna",
+            "Pengembangan Web"
         ],
         credential: [
-            "+62 81858 9669",
-            "admin@ahlikode.com"
+            "+62 811307775",
+            "carmellaacorleone@gmail.com"
         ],
         address: [
-            "Sampoerna Strategic Square South Tower Lt.22\nJl. Jend. Sudirman No.45 - 46, Karet Semanggi,\nSetiabudi, Jakarta Selatan, DKI Jakarta 12930"
+            "Surabaya - Jakarta"
         ],
-        findUs: "Temukan Kami",
-        contactUs: "Hubungi Kami"
+        findUs: "Temukan Saya",
+        contactUs: "Hubungi Saya"
     },
     en: {
         links: [
-            { label: 'Home', href: '/' },
-            { label: 'About Us', href: '/' },
-            { label: 'Portofolio', href: '/' },
+            { label: 'Works', href: '/' },
+            { label: 'About', href: '/' },
+            { label: 'Contact', href: '/' },
         ],
         services: [
-            "Web Development", 
-            "App Development",
-            "Digital Marketing"
+            "UI/UX DESIGN",
+            "PROTOTYPING",
+            "USER RESEARCH",
+            "Web Development"
         ],
         credential: [
-            "+62 81858 9669",
-            "admin@ahlikode.com"
+            "+62 811307775",
+            "carmellaacorleone@gmail.com"
         ],
         address: [
-            "Sampoerna Strategic Square South Tower Lt.22\nJl. Jend. Sudirman No.45 - 46, Karet Semanggi,\nSetiabudi, Jakarta Selatan, DKI Jakarta 12930"
+            "Surabaya - Jakarta"
         ],
-        findUs: "Find Us",
-        contactUs: "Contact Us"
+        findUs: "Find Me",
+        contactUs: "Contact Me"
+    }
+};
+
+export const HomeData = {
+    id: {
+        toastCopy: "Tersalin",
+        selfIntroduction: "Hai, saya seorang desainer UI/UX yang mengubah ide menjadi pengalaman yang intuitif, didorong oleh rasa ingin tahu, empati, dan kecintaan pada matcha",
+        playground: "ruang kreasiku",
+        seeMore: "Lihat Semua",
+        aboutMe: "tentang saya",
+        aboutMeDesc: "Saya menyukai desain sebagaimana saya menyukai matcha — penuh pertimbangan, seimbang, dan diciptakan untuk meninggalkan kesan yang mendalam.",
+        aboutMeSubDesc: "Saya melihat setiap proyek sebagai sebuah langkah maju, dan saya menghargai prosesnya sama besarnya dengan hasil akhirnya.\n\nBagi saya, desain tidak harus mencolok. Yang terpenting adalah terasa jelas, intuitif, dan mudah dipahami. Pada akhirnya, sebuah desain hanya berhasil jika orang benar-benar bisa terhubung dengannya. Antarmuka yang indah tidak ada artinya bila tidak mudah digunakan."
+    },
+    en: {
+        toastCopy: "Copied",
+        selfIntroduction: "Hi, I'm a UI/UX designer turning ideas into intuitive experiences driven by curiosity, empathy, and a love for matcha",
+        playground: "my playground",
+        seeMore: "Show More",
+        aboutMe: "about me",
+        aboutMeDesc: "I like my designs how I like my matcha — thoughtful, balanced, and made to leave a lasting taste.",
+        aboutMeSubDesc: "I see every project as a step forward, and I’m here for the process as much as the outcome.\n\nFor me, design doesn’t have to be flashy. What matters most is that it feels clear, intuitive, and easy to understand. After all, a design only works when people can truly connect with it. A beautiful interface means little if it isn’t effortless to use."
     }
 };
 
 export const FooterData = {
     id: {
         links: [
+            { label: 'Linkedin', href: '/' },
             { label: 'Instagram', href: '/' },
-            { label: 'Github', href: '/' },
-            { label: 'Portofolio', href: '/' },
-        ],
-        links2: [
-            { label: 'Website', href: '/' },
-            { label: 'Mobile App', href: '/' }
+            { label: 'Behance', href: '/' },
         ],
         credential: [
-            { label: '+62 81858 9669', href: '/' },
-            { label: 'admin@ahlikode.com', href: '/' }
+            { label: '+62 811307775', href: '/' },
+            { label: 'carmellaacorleone@gmail.com', href: '/' }
         ],
-        related: "Portofolio",
-        social: "Sosial",
-        contact: "Kontak",
-        findUs: "Temukan Kami",
         ready: 'Siap kerja bareng?',
-        address: [
-            "Sampoerna Strategic Square South Tower Lt.22\nJl. Jend. Sudirman No.45 - 46, Karet Semanggi,\nSetiabudi, Jakarta Selatan, DKI Jakarta 12930"
-        ],
-        contactUs: "Hubungi Kami"
+        address: "Surabaya - Jakarta",
+        contactUs: "Hubungi Saya"
     },
     en: {
         links: [
+            { label: 'Linkedin', href: '/' },
             { label: 'Instagram', href: '/' },
-            { label: 'Github', href: '/' },
-            { label: 'Portofolio', href: '/' },
-        ],
-        links2: [
-            { label: 'Website', href: '/' },
-            { label: 'Mobile App', href: '/' }
+            { label: 'Behance', href: '/' },
         ],
         credential: [
-            { label: '+62 81858 9669', href: '/' },
-            { label: 'admin@ahlikode.com', href: '/' }
+            { label: '+62 811307775', href: '/' },
+            { label: 'carmellaacorleone@gmail.com', href: '/' }
         ],
-        related: "Portofolio",
-        social: "Social",
-        contact: "Contact",
-        findUs: "Find Us",
         ready: 'Ready to team up?',
-        address: [
-            "Sampoerna Strategic Square South Tower Lt.22\nJl. Jend. Sudirman No.45 - 46, Karet Semanggi,\nSetiabudi, Jakarta Selatan, DKI Jakarta 12930"
-        ],
-        contactUs: "Contact Us"
+        address: "Surabaya - Jakarta",
+        contactUs: "Contact Me"
     }
 }

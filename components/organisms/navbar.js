@@ -2,17 +2,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState, useRef } from "react";
-import { CiMenuFries } from "react-icons/ci";
+import { CiMenuFries, CiMapPin } from "react-icons/ci";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { NavbarData } from "@/constant/en-id";
+import DotsHamburger from "./hamburger";
 
 export default function Navbar() {
     const { lang, setLang } = useLanguage();
     const currentLang = lang === "id" || lang === "en" ? lang : "en";
     // language options
     const LANGUAGES = [
-        { code: "en", label: "ENGLISH", img: "/assets/en.png" },
-        { code: "id", label: "INDONESIAN", img: "/assets/id.png" },
+        { code: "en", label: "ENGLISH", img: "🇬🇧" },
+        { code: "id", label: "INDONESIAN", img: "🇮🇩" },
     ];
     
 
@@ -20,7 +21,6 @@ export default function Navbar() {
         links = [],
         services = [],
         findUs,
-        contactUs,
         credential,
         address,
     } = NavbarData?.[currentLang] ?? NavbarData.en;
@@ -118,7 +118,7 @@ export default function Navbar() {
     }, [showLeftMenu]);
 
     const LanguageSelector = () => (
-        <div className="flex items-center gap-[2rem] md:gap-[0.3rem]">
+        <div className="flex items-center gap-[1rem] md:gap-[0.3rem]">
             {LANGUAGES.map(({ code, label, img }) => (
                 <button
                 key={code}
@@ -128,21 +128,15 @@ export default function Navbar() {
                 aria-pressed={currentLang === code}
                 >
                 <div className="pb-[0.3rem] md:pb-[0.05rem] flex items-center gap-[0.5rem] md:gap-[0.05rem] animation-effect">
-                    <Image
-                    src={img}
-                    alt={code}
-                    width={15}
-                    height={10}
-                    className="w-[1.3rem] h-[0.8rem] md:w-[0.15rem] md:h-[0.1rem] shadow-xs shadow-gray-500"
-                    />
-                    <span className="text-[0.9rem] md:text-[0.12rem] text-[#646464] group-hover:text-[#000000] animation-effect">
-                    {label}aa
+                    <span className="text-[0.8rem] md:text-[0.2rem]">{img}</span>
+                    <span className="text-[0.5rem] md:text-[0.12rem] text-[#646464] group-hover:text-[#000000] animation-effect">
+                    {label}
                     </span>
                 </div>
                 <div
                     className={`${
                     currentLang === code ? "w-full" : "w-0"
-                    } h-[0.11rem] md:h-[0.015rem] bg-[#646464] group-hover:bg-[#000000] animation-effect`}
+                    } h-[0.05rem] md:h-[0.015rem] bg-[#646464] group-hover:bg-[#000000] animation-effect`}
                 />
                 </button>
             ))}
@@ -150,7 +144,7 @@ export default function Navbar() {
     );
 
     const StripeDecorator = () => (
-        <div className="flex mt-[2.5rem] md:mt-[0.3rem]">
+        <div className="flex mt-[1.5rem] md:mt-[0.3rem]">
             {Array(10)
                 .fill(null)
                 .map((_, index) => (
@@ -160,7 +154,7 @@ export default function Navbar() {
                         height={10}
                         src="./assets/border.svg"
                         alt="logo"
-                        className="w-[0.9rem] h-[0.75rem] md:w-[0.12rem] md:h-[0.08rem]"
+                        className="w-[0.6rem] h-[0.3rem] md:w-[0.12rem] md:h-[0.08rem]"
                     />
                 ))}
         </div>
@@ -170,17 +164,17 @@ export default function Navbar() {
     return (
         <>
             {/* menu phone */}
-            <div className="md:hidden fixed inset-0">
-                <div className={`absolute top-[4.5rem] left-0 right-0 w-full bg-[#FFFFFF] h-screen shadow-md animation-effect p-[1.4rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"}`}>
+            <div className="md:hidden fixed inset-0 z-[9998] pointer-events-none">
+                <div className={`absolute top-[3.2rem] left-0 right-0 w-full bg-[#FFFFFF] h-[100vh] overflow-auto shadow-md animation-effect pb-[4em] xs:pb-0 p-[1.4rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"} pointer-events-auto`}>
                     <LanguageSelector/>
                     <StripeDecorator/>
-                    <div className="w-full flex flex-col gap-[0.2rem] mt-[2.5rem]">
+                    <div className="w-full flex flex-col gap-[0.2rem] mt-[1.5rem]">
                         <ul className="flex flex-col gap-[1.25rem]">
                             {links.map((link, index) => {
                                 return (
                                     <li
                                         key={index}
-                                        className={`text-[1.25rem] text-[#646464]`}
+                                        className={`text-[0.5rem] text-[#646464]`}
                                     >
                                         <Link href={link.href} onClick={() => setOpen(false)}>
                                             {link.label}
@@ -189,30 +183,26 @@ export default function Navbar() {
                                 );
                             })}
                         </ul>
-                        <Link href="/" className="flex" onClick={() => setOpen(false)}>
-                            <button className="mt-[1.25rem] text-[1.25rem] border-[0.1rem] border-[#646464] hover:border-[#000000] px-[3.25rem] py-[1rem] cursor-pointer bg-transparent hover:bg-[#000000] text-[#646464] hover:text-white animation-effect">
-                                {contactUs}
-                            </button>
-                        </Link>
-                        <span className="text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect mt-[2rem]">
+                        <span className="text-[0.5rem] md:text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect mt-[1.5rem]">
                             {findUs}
                         </span>
-                        <div className="flex flex-row gap-[2.5rem] mt-[1rem]">
+                        <div className="flex flex-col gap-[0.5rem] mt-[1.5rem]">
                             {credential.map((c) => (
                                 <span
                                     key={c}
-                                    className="text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect"
+                                    className="text-[0.5rem] text-[#646464] hover:text-[#000000] animation-effect"
                                 >
                                     {c}
                                 </span>
                             ))}
                         </div>
                         
-                        <div className="flex flex-col mt-[1rem]">
+                        <div className="flex flex-row items-center mt-[1rem]">
+                            <CiMapPin className="text-[0.6rem]"/>
                             {address.map((a) => (
                                 <span
                                     key={a}
-                                    className="text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect whitespace-pre-line"
+                                    className="text-[0.5rem] text-[#646464] hover:text-[#000000] font-medium animation-effect whitespace-pre-line"
                                 >
                                     {a}
                                 </span>
@@ -255,7 +245,8 @@ export default function Navbar() {
                     <span className="text-[0.1rem] text-[#646464] hover:text-[#000000] font-medium animation-effect mt-[0.3rem]">
                         {findUs}
                     </span>
-                    <div className="flex flex-col mt-[0.3rem]">
+                    <div className="flex flex-row items-center mt-[0.1rem]">
+                        <CiMapPin className="text-[0.15rem]"/>
                         {address.map((a) => (
                             <span
                                 key={a}
@@ -269,72 +260,53 @@ export default function Navbar() {
             </div>
             <nav
                 className={`
-                    fixed top-0 z-50 w-full bg-transparent backdrop-blur-xs py-[1.05rem] md:py-[0.15rem] 
+                    fixed top-0 z-50 w-full bg-transparent backdrop-blur-xs py-[0rem] md:py-[0.15rem] 
                     animation-effect
                     ${show ? "translate-y-0" : "-translate-y-full"}
                 `}
             >
-                <div className="dante-container flex items-center my-[0.1rem] md:my-0 px-[1rem] md:px-[0.35rem] relative">
+                <div className="caca-container flex items-center my-[0.1rem] md:my-0 px-[0.5rem] md:px-[0.35rem] relative">
                     <div
+                        data-cursor="pointer"
                         className="border-[0.01rem] border-gray-300 hover:border-[#000000] rounded-full p-[0.15rem] cursor-pointer bg-transparent hover:bg-[#000000] text-[0.25rem] hover:text-white animation-effect hidden md:flex"
                         onClick={() => setShowLeftMenu(!showLeftMenu)}
                     >
                         <CiMenuFries />
                     </div>
-                    <Image
-                        src="/assets/logo-full-black.png"
-                        width={150}
-                        height={100}
-                        alt="logo"
-                        className="w-[1.3rem] ml-[0.3rem] md:block hidden"
-                    />
+                    <span className="text-[2rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
                     {/* menu right */}
-                    <div className="hidden md:flex flex-col ml-auto">
-                        <div className="w-full flex items-center gap-[0.3rem]">
-                            <ul className="flex items-center">
-                                {links.map((link, index) => {
-                                    return (
-                                        <li
-                                            key={index}
-                                            className={`text-[0.15rem] text-[#646464] hover:text-[#000000]`}
-                                        >
-                                            <Link href={link.href}>
-                                                {link.label}
-                                            </Link>
-                                            {index < links.length - 1 && (
-                                                <span className="px-[0.3rem]">
-                                                    /
-                                                </span>
-                                            )}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                            <Link href="/" className="flex">
-                                <button className="text-[0.15rem] border-[0.01rem] border-[#646464] hover:border-[#000000] px-[0.4rem] py-[0.1rem] cursor-pointer bg-transparent hover:bg-[#000000] text-[#646464] hover:text-white animation-effect">
-                                    {contactUs}
-                                </button>
-                            </Link>
+                    <div className="ml-auto md:flex hidden items-center">
+                        <div className={`
+                            mr-[0.3rem] animation-effect ${open ? "max-h-40 opacity-100 pointer-events-auto" : "max-h-0 opacity-0 pointer-events-none"}
+                        `}>
+                            <div className="w-full flex items-center gap-[0.3rem]">
+                                <ul className="flex items-center">
+                                    {links.map((link, index) => {
+                                        return (
+                                            <li
+                                                key={index}
+                                                className={`text-[0.15rem] text-[#646464] font-semibold hover:text-[#000000]`}
+                                            >
+                                                <Link href={link.href}>
+                                                    {link.label}
+                                                </Link>
+                                                {index < links.length - 1 && (
+                                                    <span className="px-[0.3rem]">
+                                                        /
+                                                    </span>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </div>
                         </div>
+                        <DotsHamburger open={open} onToggle={() => setOpen((v) => !v)}/>
                     </div>
-                    <Link href="/" className="cursor-pointer md:hidden flex">
-                        <Image
-                            src="/assets/logo-simple-black.png"
-                            width={60}
-                            height={100}
-                            alt="logo"
-                            className="w-[1.8rem]"
-                        />
-                    </Link>
 
                     {/* hamburger */}
-                    <div
-                        className="flex ml-auto md:hidden group z-50 w-[2rem] h-[1.5rem] cursor-pointer flex-col justify-between items-center"
-                        onClick={() => {setOpen(!open)}}
-                    >
-                        <span className={`h-[0.25rem] w-full cursor-pointer animation-effect bg-[#000] ${open ? "rotate-45 translate-y-[0.95rem]" : ""}`}/>
-                        <span className={`h-[0.25rem] cursor-pointer animation-effect bg-[#000] ${open ? "w-0" : "w-full"}`}/>
-                        <span className={`h-[0.25rem] w-full cursor-pointer animation-effect bg-[#000] ${open ? "-rotate-45 -translate-y-[0.3rem]" : ""}`}/>
+                    <div className="md:hidden flex ml-auto">
+                        <DotsHamburger open={open} onToggle={() => setOpen((v) => !v)}/>
                     </div>
                 </div>
             </nav>
