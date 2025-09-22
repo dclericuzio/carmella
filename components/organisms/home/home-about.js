@@ -14,20 +14,20 @@ export default function HomeAbout() {
 
     return (
         <div className="flex flex-col caca-content-container px-[0.5rem] md:px-[0.35rem] pb-[1rem]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between md:my-0 my-[0.5rem]">
                 <Title text={aboutMe}/>
                 <ShowMoreButton text={seeMore}/>
             </div>
-            <span className="w-[7.2rem] mt-[0.5rem] text-[1rem] md:text-[0.43rem] font-semibold leading-[0.45rem]">{aboutMeDesc}</span>
-            <div className="flex items-center justify-center mt-[0.5rem]">
+            <span className="md:w-[7.2rem] mt-[0.5rem] text-[1rem] md:text-[0.43rem] font-semibold leading-[1rem] md:leading-[0.45rem]">{aboutMeDesc}</span>
+            <div className="flex md:flex-row flex-col items-center justify-center mt-[0.5rem]">
                 <Image 
                     src="/assets/matcha.jpg"
                     alt="matcha"
                     width={1000}
                     height={1000}
-                    className="w-[5.5rem]"
+                    className="md:w-[5.5rem] my-[1rem] md:my-0"
                 />
-                <span className="w-[3rem] ml-[0.7rem] text-[0.18rem] leading-[0.225rem] font-semibold whitespace-pre-line text-justify">{aboutMeSubDesc}</span>
+                <span className="md:w-[3rem] md:ml-[0.7rem] text-[0.6rem] md:text-[0.18rem] leading-[0.75rem] md:leading-[0.225rem] font-semibold whitespace-pre-line text-justify">{aboutMeSubDesc}</span>
             </div>
         </div>
     );

@@ -1,7 +1,7 @@
 import { Inter } from "next/font/google";
-import ClientWrapper from "@/utils/clientWrapper";
+// import ClientWrapper from "@/utils/clientWrapper";
 import Navbar from "@/components/organisms/navbar";
-import Footer from "@/components/organisms/footer";
+// import Footer from "@/components/organisms/footer";
 import FooterParalax from "@/components/organisms/footer-paralax";
 import CursorFollower from "@/components/organisms/cursor-follower";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -16,25 +16,26 @@ const inter = Inter({
 
 export const metadata = {
     title: "Carmella Corleone",
-    description: "welcome to my little corner :)",
-    viewport:
-    "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    description: "welcome to my little corner :)"
+};
+
+export const viewport = {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+    viewportFit: "cover",
 };
 
 export default function RootLayout({ children }) {
     return (
         <html lang="en">
-            <head>
-                <meta
-                name="viewport"
-                content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
-                />
-            </head>
             <body className={`${inter.variable} antialiased`}>
 				<LanguageProvider>
-					{/* <ClientWrapper /> */}
 					<Navbar />
-					{children}
+                    <main className="z-20 relative bg-white mb-[100vh]">
+                        {children}
+                    </main>
 					<CursorFollower />
 					<FooterParalax />
 				</LanguageProvider>

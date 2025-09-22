@@ -32,6 +32,7 @@ export default function Navbar() {
     const lastScrollY = useRef(0);
 
     const [open, setOpen] = useState(false);
+    const [openBurger, setOpenBurger] = useState(false);
 
     const handleLanguageSelect = (value) => {
         setLang(value);
@@ -44,11 +45,11 @@ export default function Navbar() {
         const mq = window.matchMedia("(min-width: 768px)");
     
         const handleChange = (e) => {
-        if (e.matches) setOpen(false); // hit md or above
+            if (e.matches) setOpen(false) && setOpenBurger(false); // hit md or above
         };
     
         // run once on mount (in case we load on md+)
-        if (mq.matches) setOpen(false);
+        if (mq.matches) setOpen(false) && setOpenBurger(false);
     
         // add/remove listener (support old Safari)
         if (mq.addEventListener) mq.addEventListener("change", handleChange);
@@ -273,11 +274,11 @@ export default function Navbar() {
                     >
                         <CiMenuFries />
                     </div>
-                    <span className="text-[2rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
+                    <span className="text-[1.5rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
                     {/* menu right */}
                     <div className="ml-auto md:flex hidden items-center">
                         <div className={`
-                            mr-[0.3rem] animation-effect ${open ? "max-h-40 opacity-100 pointer-events-auto" : "max-h-0 opacity-0 pointer-events-none"}
+                            mr-[0.3rem] animation-effect ${openBurger ? "max-h-40 opacity-100 pointer-events-auto" : "max-h-0 opacity-0 pointer-events-none"}
                         `}>
                             <div className="w-full flex items-center gap-[0.3rem]">
                                 <ul className="flex items-center">
@@ -287,7 +288,7 @@ export default function Navbar() {
                                                 key={index}
                                                 className={`text-[0.15rem] text-[#646464] font-semibold hover:text-[#000000]`}
                                             >
-                                                <Link href={link.href}>
+                                                <Link href={link.href} onClick={() => setOpenBurger(false)}>
                                                     {link.label}
                                                 </Link>
                                                 {index < links.length - 1 && (
@@ -301,7 +302,7 @@ export default function Navbar() {
                                 </ul>
                             </div>
                         </div>
-                        <DotsHamburger open={open} onToggle={() => setOpen((v) => !v)}/>
+                        <DotsHamburger open={openBurger} onToggle={() => setOpenBurger((v) => !v)}/>
                     </div>
 
                     {/* hamburger */}

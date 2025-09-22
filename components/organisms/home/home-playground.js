@@ -18,7 +18,7 @@ export default function HomePlayground() {
     ]
     return (
         <div className="flex flex-col caca-content-container px-[0.5rem] md:px-[0.35rem]">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between md:my-0 my-[0.5rem]">
                 <Title text={playground}/>
                 <ShowMoreButton text={seeMore}/>
             </div>
@@ -27,7 +27,7 @@ export default function HomePlayground() {
                     <div
                         key={item.title}
                         data-cursor="pointer"
-                        className="relative w-full h-[6rem] overflow-hidden group"
+                        className="relative w-full h-[13rem] md:h-[6rem] overflow-hidden group"
                     >
                         <Image
                             alt={item.title}
@@ -37,13 +37,13 @@ export default function HomePlayground() {
                             className="w-full h-full object-cover animation-effect group-hover:scale-110"
                         />
                         <div
-                            className="absolute inset-0 z-10 bg-gradient-to-t from-[#00000050] to-transparent opacity-0 pointer-events-none animation-effect group-hover:opacity-100"
+                            className="absolute inset-0 z-10 bg-gradient-to-t from-[#00000050] to-transparent md:opacity-0 pointer-events-none animation-effect md:group-hover:opacity-100"
                         />
                         <div className="flex absolute left-[0.5rem] bottom-[0.5rem] z-20">
                             <span 
-                                className="text-white text-[0.4rem] font-semibold
-                                    opacity-0 translate-y-[0.15rem]
-                                    animation-effect group-hover:opacity-100 group-hover:translate-y-0
+                                className="text-white text-[1rem] md:text-[0.4rem] font-semibold
+                                    md:opacity-0 translate-y-[0.15rem]
+                                    animation-effect md:group-hover:opacity-100 md:group-hover:translate-y-0
                                 "
                             >
                                 {item.title}
