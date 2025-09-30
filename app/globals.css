@@ -10,7 +10,7 @@ html {
 }
 
 @media (min-width: 768px) {
-  html, body, * {
+  html.site, html.site *, body.site, body.site * {
     cursor: none !important;
   }
 }
@@ -22,7 +22,7 @@ body {
     Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
   scroll-behavior: smooth !important;
-  font-size: clamp(12px, 6.94vw, 100px);
+  /* font-size: clamp(12px, 6.94vw, 100px); */
   background: #fff;
 }
 
