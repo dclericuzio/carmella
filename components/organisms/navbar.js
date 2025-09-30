@@ -274,7 +274,7 @@ export default function Navbar() {
                     >
                         <CiMenuFries />
                     </div>
-                    <span className="text-[1.5rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
+                    <span className="text-[3rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
                     {/* menu right */}
                     <div className="ml-auto md:flex hidden items-center">
                         <div className={`

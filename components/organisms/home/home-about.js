@@ -18,7 +18,7 @@ export default function HomeAbout() {
                 <Title text={aboutMe}/>
                 <ShowMoreButton text={seeMore}/>
             </div>
-            <span className="md:w-[7.2rem] mt-[0.5rem] text-[1rem] md:text-[0.43rem] font-semibold leading-[1rem] md:leading-[0.45rem]">{aboutMeDesc}</span>
+            <span className="md:w-[7.2rem] mt-[0.5rem] text-[1.5rem] sm:text-[1rem] md:text-[0.43rem] font-semibold leading-[2rem] sm:leading-[1rem] md:leading-[0.45rem]">{aboutMeDesc}</span>
             <div className="flex md:flex-row flex-col items-center justify-center mt-[0.5rem]">
                 <Image 
                     src="/assets/matcha.jpg"
@@ -27,7 +27,7 @@ export default function HomeAbout() {
                     height={1000}
                     className="md:w-[5.5rem] my-[1rem] md:my-0"
                 />
-                <span className="md:w-[3rem] md:ml-[0.7rem] text-[0.6rem] md:text-[0.18rem] leading-[0.75rem] md:leading-[0.225rem] font-semibold whitespace-pre-line text-justify">{aboutMeSubDesc}</span>
+                <span className="md:w-[3rem] md:ml-[0.7rem] text-[1rem] sm:text-[0.6rem] md:text-[0.18rem] leading-[1.5rem] sm:leading-[0.75rem] md:leading-[0.225rem] font-semibold whitespace-pre-line text-justify">{aboutMeSubDesc}</span>
             </div>
         </div>
     );
