@@ -27,6 +27,9 @@ export default function NewPostPage({ isOpen = false }) {
     
     // Image modal state
     const [imageModal, setImageModal] = useState({ isOpen: false, imageUrl: "", title: "" });
+    
+    // Toggle isHome state
+    const [togglingWorkId, setTogglingWorkId] = useState(null);
 
     // Fetch works from API
     async function fetchWorks() {
@@ -94,6 +97,33 @@ export default function NewPostPage({ isOpen = false }) {
     function cancelDelete() {
         setDeleteWorkId(null);
         setDeleteWorkTitle("");
+    }
+
+    // Toggle isHome status
+    async function toggleIsHome(workId, currentIsHome) {
+        setTogglingWorkId(workId);
+        try {
+            const res = await fetch("/api/posts", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    id: workId, 
+                    title: works.find(w => w.id === workId)?.title || "",
+                    imageUrl: works.find(w => w.id === workId)?.imageUrl || "",
+                    isHome: !currentIsHome
+                }),
+            });
+
+            if (!res.ok) throw new Error("Failed to toggle isHome status");
+            
+            setMsg("Home status updated successfully!");
+            fetchWorks(); // Refresh the list
+        } catch (err) {
+            console.error("Error toggling isHome status:", err);
+            setMsg("Error updating home status: " + err.message);
+        } finally {
+            setTogglingWorkId(null);
+        }
     }
 
     // Handle image modal
@@ -229,7 +259,7 @@ export default function NewPostPage({ isOpen = false }) {
     }
 
     return (
-        <div className={`${isOpen ? "ml-[57px]" : "sm:ml-[180px]"} h-screen`}>
+        <div className={`${isOpen ? "ml-[57px]" : "sm:ml-[180px]"} h-screen animation-effect`}>
             <div className="flex flex-col">
                 {/* title */}
                 <div className="w-full flex border-b-[1px] p-[11.5px] justify-between">
@@ -580,6 +610,7 @@ export default function NewPostPage({ isOpen = false }) {
                                             <th className="border w-fit px-[10px] py-[8px] text-left text-[12px] font-semibold">No</th>
                                             <th className="border px-[10px] py-[8px] text-left text-[12px] font-semibold">Title</th>
                                             <th className="border px-[10px] py-[8px] text-left text-[12px] font-semibold">Image</th>
+                                            <th className="border px-[10px] py-[8px] text-left text-[12px] font-semibold">isHome</th>
                                             <th className="border px-[10px] py-[8px] text-left text-[12px] font-semibold">Operations</th>
                                         </tr>
                                     </thead>
@@ -595,6 +626,28 @@ export default function NewPostPage({ isOpen = false }) {
                                                         className="w-[60px] h-[60px] object-cover rounded border border-gray-300 cursor-pointer"
                                                         onClick={() => openImageModal(work.imageUrl, work.title)}
                                                     />
+                                                </td>
+                                                <td className="border px-[10px] py-[8px]">
+                                                    <button
+                                                        onClick={() => toggleIsHome(work.id, work.isHome || false)}
+                                                        disabled={togglingWorkId === work.id}
+                                                        className={`
+                                                            relative inline-flex h-6 w-11 items-center rounded-full transition-colors
+                                                            ${work.isHome ? 'bg-blue-600' : 'bg-gray-200'}
+                                                            ${togglingWorkId === work.id ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+                                                        `}
+                                                        title={work.isHome ? 'Remove from home' : 'Add to home'}
+                                                    >
+                                                        <span
+                                                            className={`
+                                                                inline-block h-4 w-4 transform rounded-full bg-white transition-transform
+                                                                ${work.isHome ? 'translate-x-6' : 'translate-x-1'}
+                                                            `}
+                                                        />
+                                                        {togglingWorkId === work.id && (
+                                                            <FaSpinner className="absolute inset-0 m-auto animate-spin text-[10px]" />
+                                                        )}
+                                                    </button>
                                                 </td>
                                                 <td className="border px-[10px] py-[8px]">
                                                     <div className="flex gap-[5px]">

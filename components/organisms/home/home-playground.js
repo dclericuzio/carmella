@@ -26,8 +26,9 @@ export default function HomePlayground() {
                 if (!res.ok) throw new Error("Failed to fetch works");
                 const data = await res.json();
                 
-                // Transform the data to match the expected format and limit to 2 items
+                // Transform the data to match the expected format, filter by isHome: true, and limit to 2 items
                 const transformedData = (data.items || [])
+                    .filter(item => item.isHome === true)
                     .slice(0, 2)
                     .map(item => ({
                         img: item.imageUrl,

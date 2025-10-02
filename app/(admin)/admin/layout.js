@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import AdminNavbar from "@/components/organisms/admin-navbar";
 import { AdminProvider } from "@/contexts/AdminContext";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -15,8 +16,12 @@ export default function AdminLayout({ children }) {
     <html lang="en">
       <body className={`${inter.variable} antialiased`}>
         <AdminProvider>
-          <AdminNavbar />
-          {children}
+          <ProtectedRoute>
+            <AdminNavbar />
+            <main className="animation-effect">
+              {children}
+            </main>
+          </ProtectedRoute>
         </AdminProvider>
       </body>
     </html>

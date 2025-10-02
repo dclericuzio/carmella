@@ -31,13 +31,14 @@ export async function GET() {
 
 export async function POST(req) {
   try {
-    const { title, imageUrl } = await req.json();
+    const { title, imageUrl, isHome = false } = await req.json();
     if (!title || !imageUrl) {
       return NextResponse.json({ error: "title and imageUrl required" }, { status: 400, headers: corsHeaders });
     }
     const doc = await db.collection(COL).add({
       title,
       imageUrl,
+      isHome,
       createdAt: new Date(),
     });
     return NextResponse.json({ id: doc.id, ok: true }, { status: 201, headers: corsHeaders });
@@ -49,15 +50,22 @@ export async function POST(req) {
 
 export async function PUT(req) {
   try {
-    const { id, title, imageUrl } = await req.json();
+    const { id, title, imageUrl, isHome } = await req.json();
     if (!id || !title || !imageUrl) {
       return NextResponse.json({ error: "id, title and imageUrl required" }, { status: 400, headers: corsHeaders });
     }
-    await db.collection(COL).doc(id).update({
+    const updateData = {
       title,
       imageUrl,
       updatedAt: new Date(),
-    });
+    };
+    
+    // Only include isHome if it's provided
+    if (isHome !== undefined) {
+      updateData.isHome = isHome;
+    }
+    
+    await db.collection(COL).doc(id).update(updateData);
     return NextResponse.json({ ok: true }, { status: 200, headers: corsHeaders });
   } catch (e) {
     console.error(e);
