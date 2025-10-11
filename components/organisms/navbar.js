@@ -165,8 +165,14 @@ export default function Navbar() {
     return (
         <>
             {/* menu phone */}
-            <div className="md:hidden fixed inset-0 z-[9998] pointer-events-none">
-                <div className={`absolute top-[3.2rem] left-0 right-0 w-full bg-[#FFFFFF] h-[100vh] overflow-auto shadow-md animation-effect pb-[4em] xs:pb-0 p-[1.4rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"} pointer-events-auto`}>
+            <div className={`md:hidden fixed inset-0 z-[9998] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+                {/* Background overlay */}
+                <div 
+                    className={`absolute inset-0 bg-transparent ${open ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
+                    onClick={() => setOpen(false)}
+                />
+                {/* Menu content */}
+                <div className={`absolute top-[4.5rem] left-0 right-0 w-full bg-[#dba3a3] h-screen overflow-auto shadow-md animation-effect pb-[4em] xs:pb-0 p-[1.4rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"} pointer-events-auto`}>
                     <LanguageSelector/>
                     <StripeDecorator/>
                     <div className="w-full flex flex-col gap-[0.2rem] mt-[1.5rem]">
