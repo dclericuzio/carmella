@@ -15,6 +15,12 @@ html {
   }
 }
 
+@layer base {
+  html {
+    /* 40px @375px → 100px @1440px */
+    font-size: clamp(40px, calc(18.8732px + 5.6338vw), 100px);
+  }
+}
 
 html,
 body {

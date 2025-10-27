@@ -1,5 +1,5 @@
 import { Inter } from "next/font/google";
-import ClientWrapper from "@/utils/clientWrapper";
+// import ClientWrapper from "@/utils/clientWrapper";
 import Navbar from "@/components/organisms/navbar";
 import FooterParalax from "@/components/organisms/footer-paralax";
 import CursorFollower from "@/components/organisms/cursor-follower";
@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
     return (
         <html lang="en">
             <body className={`${inter.variable} antialiased site`}>
-                <ClientWrapper />
+                {/* <ClientWrapper /> */}
 				<LanguageProvider>
 					<Navbar />
                     <main className="z-20 relative bg-white mb-[100vh]">

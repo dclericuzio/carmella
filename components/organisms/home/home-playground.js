@@ -53,11 +53,11 @@ export default function HomePlayground() {
     }, []);
     return (
         <div className="flex flex-col caca-content-container px-[0.5rem] md:px-[0.35rem]">
-            <div className="flex items-center justify-between md:my-0 my-[0.5rem]">
+            <div className="flex items-center justify-between">
                 <Title text={playground}/>
                 <ShowMoreButton text={seeMore}/>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-[1rem] sm:gap-[0.2rem] mt-[0.5rem]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[0.5rem] mt-[0.5rem]">
                 {loading ? (
                     // Loading skeleton
                     Array.from({ length: 2 }).map((_, index) => (
@@ -73,7 +73,7 @@ export default function HomePlayground() {
                     <div
                         key={item.title}
                         data-cursor="pointer"
-                        className="relative w-full h-[24rem] sm:h-[13rem] md:h-[6rem] overflow-hidden group"
+                        className="relative w-full h-[9rem] md:h-[6rem] overflow-hidden group"
                     >
                         <Image
                             alt={item.title}
@@ -85,9 +85,9 @@ export default function HomePlayground() {
                         <div
                             className="absolute inset-0 z-10 bg-gradient-to-t from-[#00000050] to-transparent md:opacity-0 pointer-events-none animation-effect md:group-hover:opacity-100"
                         />
-                        <div className="flex absolute left-[2rem] sm:left-[0.5rem] bottom-[2rem] sm:bottom-[0.5rem] z-20">
+                        <div className="flex absolute left-[0.5rem] bottom-[0.5rem] z-20">
                             <span 
-                                className="text-white text-[1.8rem] sm:text-[1rem] md:text-[0.4rem] font-semibold
+                                className="text-white text-[0.8rem] md:text-[0.4rem] font-semibold
                                     md:opacity-0 translate-y-[0.15rem]
                                     animation-effect md:group-hover:opacity-100 md:group-hover:translate-y-0
                                 "

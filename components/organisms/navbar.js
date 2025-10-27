@@ -122,17 +122,15 @@ export default function Navbar() {
         <div className="flex items-center gap-[1rem] md:gap-[0.3rem]">
             {LANGUAGES.map(({ code, label, img }) => (
                 <button
-                key={code}
-                type="button"
-                onClick={() => handleLanguageSelect(code)}
-                className="group cursor-pointer select-none"
-                aria-pressed={currentLang === code}
+                    key={code}
+                    type="button"
+                    onClick={() => handleLanguageSelect(code)}
+                    className="group cursor-pointer select-none"
+                    aria-pressed={currentLang === code}
                 >
-                <div className="pb-[0.3rem] md:pb-[0.05rem] flex items-center gap-[0.5rem] md:gap-[0.05rem] animation-effect">
-                    <span className="text-[0.8rem] md:text-[0.2rem]">{img}</span>
-                    <span className="text-[0.5rem] md:text-[0.12rem] text-[#646464] group-hover:text-[#000000] animation-effect">
-                    {label}
-                    </span>
+                <div className="md:pb-[0.05rem] flex items-center gap-[0.3rem] md:gap-[0.05rem] animation-effect">
+                    <span className="text-[0.5rem] md:text-[0.2rem]">{img}</span>
+                    <span className="text-[0.35rem] md:text-[0.12rem] text-[#646464] group-hover:text-[#000000] animation-effect">{label}</span>
                 </div>
                 <div
                     className={`${
@@ -145,7 +143,7 @@ export default function Navbar() {
     );
 
     const StripeDecorator = () => (
-        <div className="flex mt-[1.5rem] md:mt-[0.3rem]">
+        <div className="flex mt-[0.75rem] md:mt-[0.3rem]">
             {Array(10)
                 .fill(null)
                 .map((_, index) => (
@@ -155,7 +153,7 @@ export default function Navbar() {
                         height={10}
                         src="./assets/border.svg"
                         alt="logo"
-                        className="w-[0.6rem] h-[0.3rem] md:w-[0.12rem] md:h-[0.08rem]"
+                        className="w-[0.4rem] h-[0.2rem] md:w-[0.12rem] md:h-[0.08rem]"
                     />
                 ))}
         </div>
@@ -165,18 +163,18 @@ export default function Navbar() {
     return (
         <>
             {/* menu phone */}
-            <div className={`md:hidden fixed inset-0 z-[9998] ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}>
+            <div className={`z-[100] md:hidden fixed inset-0 ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}>
                 {/* Background overlay */}
                 <div 
                     className={`absolute inset-0 bg-transparent ${open ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
                     onClick={() => setOpen(false)}
                 />
                 {/* Menu content */}
-                <div className={`absolute top-[4.5rem] left-0 right-0 w-full bg-[#dba3a3] h-screen overflow-auto shadow-md animation-effect pb-[4em] xs:pb-0 p-[1.4rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"} pointer-events-auto`}>
+                <div className={`absolute top-[1.7rem] left-0 right-0 w-full bg-[#FFFFFF] h-screen overflow-auto shadow-md animation-effect pb-[4em] xs:pb-0 p-[0.5rem] md:p-[0.2rem] ${open ? "translate-x-0 " : "-translate-x-full"} pointer-events-auto`}>
                     <LanguageSelector/>
                     <StripeDecorator/>
-                    <div className="w-full flex flex-col gap-[0.2rem] mt-[1.5rem]">
-                        <ul className="flex flex-col gap-[1.25rem]">
+                    <div className="w-full flex flex-col gap-[0.2rem] mt-[0.75rem]">
+                        <ul className="flex flex-col gap-[0.75rem]">
                             {links.map((link, index) => {
                                 return (
                                     <li
@@ -190,30 +188,29 @@ export default function Navbar() {
                                 );
                             })}
                         </ul>
-                        <span className="text-[0.5rem] md:text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect mt-[1.5rem]">
+                        <span className="text-[0.35rem] md:text-[0.8rem] text-[#646464] hover:text-[#000000] font-medium animation-effect mt-[1.5rem]">
                             {findUs}
                         </span>
-                        <div className="flex flex-col gap-[0.5rem] mt-[1.5rem]">
+                        <div className="flex flex-col gap-[0.1rem] mt-[0.1rem]">
                             {credential.map((c) => (
                                 <span
                                     key={c}
-                                    className="text-[0.5rem] text-[#646464] hover:text-[#000000] animation-effect"
+                                    className="text-[0.35rem] text-[#646464] hover:text-[#000000] animation-effect"
                                 >
                                     {c}
                                 </span>
                             ))}
-                        </div>
-                        
-                        <div className="flex flex-row items-center mt-[1rem]">
-                            <CiMapPin className="text-[0.6rem]"/>
-                            {address.map((a) => (
-                                <span
-                                    key={a}
-                                    className="text-[0.5rem] text-[#646464] hover:text-[#000000] font-medium animation-effect whitespace-pre-line"
-                                >
-                                    {a}
-                                </span>
-                            ))}
+                            <div className="flex flex-row items-center gap-[0.1rem]">
+                                <CiMapPin className="text-[0.5rem]"/>
+                                {address.map((a) => (
+                                    <span
+                                        key={a}
+                                        className="text-[0.35rem] text-[#646464] hover:text-[#000000] font-medium animation-effect whitespace-pre-line"
+                                    >
+                                        {a}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
                     </div>
 
@@ -223,7 +220,7 @@ export default function Navbar() {
             <div
                 ref={leftMenuRef}
                 className={`
-                    z-[1000] hidden md:flex fixed top-0 left-0 w-1/3 h-screen bg-[#FFFFFF] shadow-md animation-effect ${showLeftMenu ? "translate-x-0" : "-translate-x-full"}
+                  z-[200] hidden md:flex fixed top-0 left-0 w-1/3 h-screen bg-[#FFF] shadow-md animation-effect ${showLeftMenu ? "translate-x-0" : "-translate-x-full"}
                 `}
             >
                 <div className="flex flex-col px-[0.7rem] py-[1.5rem]">
@@ -267,7 +264,7 @@ export default function Navbar() {
             </div>
             <nav
                 className={`
-                    fixed top-0 z-50 w-full bg-transparent backdrop-blur-xs py-[0rem] md:py-[0.15rem] 
+                    fixed top-0 z-[100] bg-white w-full bg-transparent py-[0rem] md:py-[0.15rem] 
                     animation-effect
                     ${show ? "translate-y-0" : "-translate-y-full"}
                 `}
@@ -280,7 +277,7 @@ export default function Navbar() {
                     >
                         <CiMenuFries />
                     </div>
-                    <span className="text-[3rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.15rem] md:tracking-[-0.0125rem]">caca</span>
+                    <span className="text-[0.75rem] md:text-[0.25rem] md:ml-[0.3rem] font-bold tracking-[-0.05rem] md:tracking-[-0.0125rem]">caca</span>
                     {/* menu right */}
                     <div className="ml-auto md:flex hidden items-center">
                         <div className={`
